@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Damanpreet Kaur — Full Stack Developer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0B1F3A;
+            --navy-mid: #152d52;
+            --blue: #1A56DB;
+            --blue-light: #3B82F6;
+            --gold: #C9A84C;
+            --gold-light: #E8C87A;
+            --cream: #F8F6F1;
+            --white: #FFFFFF;
+            --gray: #6B7280;
+            --light-gray: #E5E7EB;
+            --text: #1F2937;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(11, 31, 58, 0.97);
+            backdrop-filter: blur(10px);
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+        }
+
+        .nav-logo {
+            font-family: 'DM Serif Display', serif;
+            color: var(--gold);
+            font-size: 1.4rem;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            padding: 80px 5% 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(26, 86, 219, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: 20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(201, 168, 76, 0.15);
+            border: 1px solid rgba(201, 168, 76, 0.4);
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin: 1.2rem 0 2rem;
+            line-height: 1.7;
+            max-width: 520px;
+        }
+
+        .hero-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 12px 28px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.85);
+            padding: 12px 28px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* Avatar */
+        .hero-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--navy-mid) 100%);
+            border: 3px solid rgba(201, 168, 76, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .hero-avatar::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        .avatar-initials {
+            font-family: 'DM Serif Display', serif;
+            font-size: 4rem;
+            color: var(--gold);
+            letter-spacing: -0.02em;
+        }
+
+        .hero-location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        .location-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        /* ── SECTIONS ── */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: var(--navy);
+            margin-bottom: 3rem;
+            line-height: 1.2;
+        }
+
+        /* ── STATS STRIP ── */
+        .stats {
+            background: var(--navy);
+            padding: 50px 5%;
+        }
+
+        .stats-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            letter-spacing: 0.04em;
+        }
+
+        /* ── SKILLS ── */
+        .skills {
+            background: var(--white);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 12px;
+        }
+
+        .skill-pill {
+            background: var(--cream);
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--navy);
+            text-align: center;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .skill-pill:hover {
+            border-color: var(--blue);
+            background: rgba(26, 86, 219, 0.05);
+            color: var(--blue);
+        }
+
+        .skill-pill.featured {
+            background: var(--navy);
+            color: var(--gold);
+            border-color: var(--navy);
+            font-weight: 600;
+        }
+
+        /* ── EXPERIENCE ── */
+        .experience {
+            background: var(--cream);
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--light-gray);
+        }
+
+        .timeline-item {
+            padding-left: 52px;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 8px;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--blue);
+            border: 2px solid var(--white);
+            box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.2);
+        }
+
+        .timeline-period {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-role {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-company {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-bullets {
+            list-style: none;
+        }
+
+        .timeline-bullets li {
+            font-size: 0.9rem;
+            color: var(--text);
+            line-height: 1.7;
+            padding: 4px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .timeline-bullets li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--blue);
+            font-size: 0.8rem;
+        }
+
+        /* ── PROJECTS ── */
+        .projects {
+            background: var(--white);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--cream);
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+            transform-origin: left;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(26, 86, 219, 0.2);
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.15rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-desc {
+            font-size: 0.875rem;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tech-tag {
+            background: rgba(26, 86, 219, 0.08);
+            color: var(--blue);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 2px;
+            letter-spacing: 0.04em;
+        }
+
+        /* ── CONTACT ── */
+        .contact {
+            background: var(--navy);
+        }
+
+        .contact .section-title {
+            color: var(--white);
+        }
+
+        .contact .section-label {
+            color: var(--gold);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-text {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .contact-link:hover {
+            color: var(--gold);
+        }
+
+        .contact-icon {
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 4px;
+            padding: 12px 16px;
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+            resize: none;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--gold);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #07131F;
+            padding: 24px 5%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
+        }
+
+        /* ── ANIMATIONS ── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-avatar {
+                margin: 0 auto;
+            }
+
+            .hero-links {
+                justify-content: center;
+            }
+
+            .hero-location {
+                justify-content: center;
+            }
+
+            .stats-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">DK</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <div class="hero-tag">Available for work in Germany</div>
+                <h1>Damanpreet<br /><em>Kaur Bharaj</em></h1>
+                <p class="hero-subtitle">Full Stack Developer with 7+ years building scalable web applications.
+                    Specialising in Angular, Node.js, React and PHP. Based in Oranienburg, Germany.</p>
+                <div class="hero-links">
+                    <a href="#projects" class="btn-primary">View Projects</a>
+                    <a href="#contact" class="btn-outline">Get in Touch</a>
+                    <a href="https://github.com/damanpreet-kaur-bharaj" target="_blank" class="btn-outline">GitHub</a>
+                    <a href="https://linkedin.com/in/damanpreet-kaur-bharaj" target="_blank"
+                        class="btn-outline">LinkedIn</a>
+                </div>
+                <div class="hero-location">
+                    <div class="location-dot"></div>
+                    Oranienburg, Brandenburg, Germany · EU Work Authorised
+                </div>
+            </div>
+            <div class="hero-avatar">
+                <span class="avatar-initials">DK</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stats-inner">
+            <div class="fade-up">
+                <div class="stat-number">7+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="fade-up">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Client Projects</div>
+            </div>
+            <div class="fade-up">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Developers Mentored</div>
+            </div>
+            <div class="fade-up">
+                <div class="stat-number">14+</div>
+                <div class="stat-label">Projects Delivered</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-inner">
+            <div class="section-label">About Me</div>
+            <div class="section-title">Developer. Mentor.<br />Problem Solver.</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+                <div class="fade-up">
+                    <p style="font-size:1rem;line-height:1.9;color:#4B5563;margin-bottom:1rem;">
+                        I am a Full Stack Developer with over 7 years of experience building web applications for real
+                        clients across multiple industries. At O7 Services, I grew from Junior Developer to Senior
+                        Developer to Head of the Training Department — leading technical teams, mentoring 50+
+                        developers, and delivering 10+ client projects.
+                    </p>
+                    <p style="font-size:1rem;line-height:1.9;color:#4B5563;">
+                        I recently relocated to Germany and am actively seeking Full Stack, Frontend, or Backend
+                        Developer roles in Berlin and surrounding areas. I am currently deepening my expertise in modern
+                        Angular architecture and TypeScript to align with German market standards.
+                    </p>
+                </div>
+                <div class="fade-up" style="background:var(--navy);border-radius:6px;padding:2rem;">
+                    <div
+                        style="color:rgba(255,255,255,0.5);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.2rem;">
+                        Core Stack</div>
+                    <div style="display:flex;flex-direction:column;gap:0.8rem;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span style="color:var(--white);font-size:0.9rem;">Angular / TypeScript</span>
+                            <div
+                                style="width:120px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;">
+                                <div style="width:90%;height:100%;background:var(--gold);border-radius:2px;"></div>
+                            </div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span style="color:var(--white);font-size:0.9rem;">Node.js / Express</span>
+                            <div
+                                style="width:120px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;">
+                                <div style="width:85%;height:100%;background:var(--gold);border-radius:2px;"></div>
+                            </div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span style="color:var(--white);font-size:0.9rem;">React.js</span>
+                            <div
+                                style="width:120px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;">
+                                <div style="width:80%;height:100%;background:var(--gold);border-radius:2px;"></div>
+                            </div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span style="color:var(--white);font-size:0.9rem;">PHP / Laravel</span>
+                            <div
+                                style="width:120px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;">
+                                <div style="width:88%;height:100%;background:var(--gold);border-radius:2px;"></div>
+                            </div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span style="color:var(--white);font-size:0.9rem;">MySQL / MongoDB</span>
+                            <div
+                                style="width:120px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;">
+                                <div style="width:85%;height:100%;background:var(--gold);border-radius:2px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="skills">
+        <div class="section-inner">
+            <div class="section-label">Technical Skills</div>
+            <div class="section-title">What I Work With</div>
+            <div class="skills-grid fade-up">
+                <div class="skill-pill featured">Angular</div>
+                <div class="skill-pill featured">TypeScript</div>
+                <div class="skill-pill featured">Node.js</div>
+                <div class="skill-pill featured">React.js</div>
+                <div class="skill-pill featured">PHP</div>
+                <div class="skill-pill">JavaScript</div>
+                <div class="skill-pill">HTML5</div>
+                <div class="skill-pill">CSS3</div>
+                <div class="skill-pill">MySQL</div>
+                <div class="skill-pill">MongoDB</div>
+                <div class="skill-pill">Express.js</div>
+                <div class="skill-pill">REST APIs</div>
+                <div class="skill-pill">MEAN Stack</div>
+                <div class="skill-pill">MERN Stack</div>
+                <div class="skill-pill">Laravel</div>
+                <div class="skill-pill">WordPress</div>
+                <div class="skill-pill">Bootstrap</div>
+                <div class="skill-pill">CodeIgniter</div>
+                <div class="skill-pill">Git</div>
+                <div class="skill-pill">Team Leadership</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="experience">
+        <div class="section-inner">
+            <div class="section-label">Career Journey</div>
+            <div class="section-title">7 Years of Experience</div>
+            <div class="timeline">
+
+                <div class="timeline-item fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-period">Oct 2023 — Jul 2025</div>
+                    <div class="timeline-role">Head of Training Department</div>
+                    <div class="timeline-company">O7 Services IT Company · Jalandhar, India</div>
+                    <ul class="timeline-bullets">
+                        <li>Designed and delivered full-stack training programmes for 50+ students and interns across
+                            partner colleges</li>
+                        <li>Built structured curricula covering Angular, Node.js, PHP, MySQL, and deployment workflows
+                        </li>
+                        <li>Conducted 20+ external technology seminars on industry readiness</li>
+                        <li>Managed onboarding and skill development for all new technical hires</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-period">Jan 2021 — Sep 2023</div>
+                    <div class="timeline-role">Senior Full Stack Developer</div>
+                    <div class="timeline-company">O7 Services IT Company · Jalandhar, India</div>
+                    <ul class="timeline-bullets">
+                        <li>Developed full-stack web applications for 10+ clients using Angular, Node.js, PHP and MySQL
+                        </li>
+                        <li>Built RESTful APIs consumed by Angular frontends with clean separation of concerns</li>
+                        <li>Delivered Sardarni Upto Date — a CRM with invoicing, inventory, and payment gateway
+                            integration</li>
+                        <li>Mentored junior developers through code reviews and best practice workshops</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-period">Jul 2018 — Dec 2020</div>
+                    <div class="timeline-role">Junior Web Developer</div>
+                    <div class="timeline-company">O7 Services IT Company · Jalandhar, India</div>
+                    <ul class="timeline-bullets">
+                        <li>Built responsive websites using HTML5, CSS3, JavaScript, Bootstrap and WordPress</li>
+                        <li>Developed PHP and CodeIgniter backend solutions for small business clients</li>
+                        <li>Worked on e-commerce integrations and custom WordPress theme development</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="projects">
+        <div class="section-inner">
+            <div class="section-label">Selected Work</div>
+            <div class="section-title">Projects I've Built</div>
+            <div class="projects-grid">
+
+                <div class="project-card fade-up">
+                    <div class="project-name">Sardarni Upto Date</div>
+                    <p class="project-desc">Enterprise CRM and sales tracking platform with real-time analytics,
+                        invoicing, inventory management, and payment gateway integration.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Laravel</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">REST APIs</span>
+                    </div>
+                </div>
+
+                <div class="project-card fade-up">
+                    <div class="project-name">Bilandi Services</div>
+                    <p class="project-desc">Multi-sector business platform serving education, IT services, property
+                        dealing, construction, and government e-marketplace verticals.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">WordPress</span>
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
+                    </div>
+                </div>
+
+                <div class="project-card fade-up">
+                    <div class="project-name">Parent Teacher Communication App</div>
+                    <p class="project-desc">Backend for a mobile app connecting parents and teachers with secure
+                        messaging, notifications, and user authentication via REST APIs.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                    </div>
+                </div>
+
+                <div class="project-card fade-up">
+                    <div class="project-name">Space Edge Infra</div>
+                    <p class="project-desc">Professional construction company website enabling civil engineers to
+                        establish their digital presence with portfolio and service listings.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">PHP</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+        <div class="section-inner">
+            <div class="section-label">Get In Touch</div>
+            <div class="section-title">Let's Work Together</div>
+            <div class="contact-grid">
+                <div>
+                    <p class="contact-text">I am actively seeking Full Stack, Frontend, or Backend Developer roles in
+                        Berlin, Oranienburg, or remote within Germany. Feel free to reach out — I'd love to connect.</p>
+                    <div class="contact-links">
+                        <a href="mailto:damanpreetkaur0910@gmail.com" class="contact-link">
+                            <div class="contact-icon">✉</div>
+                            damanpreetkaur0910@gmail.com
+                        </a>
+                        <a href="https://linkedin.com/in/damanpreet-kaur-bharaj" target="_blank" class="contact-link">
+                            <div class="contact-icon">in</div>
+                            linkedin.com/in/damanpreet-kaur-bharaj
+                        </a>
+                        <a href="https://github.com/damanpreet-kaur-bharaj" target="_blank" class="contact-link">
+                            <div class="contact-icon">⌥</div>
+                            github.com/damanpreet-kaur-bharaj
+                        </a>
+                        <a class="contact-link">
+                            <div class="contact-icon">📍</div>
+                            Oranienburg, Brandenburg, Germany
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <div class="contact-form">
+                        <input type="text" placeholder="Your Name" />
+                        <input type="email" placeholder="Your Email" />
+                        <textarea rows="5" placeholder="Your Message"></textarea>
+                        <a href="mailto:damanpreetkaur0910@gmail.com" class="btn-primary"
+                            style="text-align:center;">Send Message</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Damanpreet Kaur Bharaj · Full Stack Developer · Oranienburg, Germany</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+
+</html>
